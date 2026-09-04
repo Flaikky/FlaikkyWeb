@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=VT323&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Neo-Cyber Glassmorphism with Original Fonts & Banner Sizing */
             --bg-dark: #080614;
             --panel-bg: rgba(22, 17, 38, 0.78);
             --panel-inner: rgba(32, 25, 54, 0.65);
@@ -186,7 +185,6 @@
             flex-direction: column;
         }
 
-        /* Hero Banner */
         .hero-banner-panel {
             position: relative;
         }
@@ -301,12 +299,10 @@
             flex-wrap: wrap;
         }
 
-        /* --- RESPONSIVE GRID LAYOUT (DESKTOP VS PHONE) --- */
         .dashboard-grid {
             width: 100%;
         }
 
-        /* DESKTOP LAYOUT (1100px and up): Exact Original 1-to-1 Sidebar & Main Placement with Stretch */
         @media (min-width: 1100px) {
             .dashboard-grid {
                 display: grid;
@@ -330,7 +326,6 @@
             .panel-fanart      { grid-area: fanart; }
         }
 
-        /* PHONE / COMPRESSED LAYOUT (< 1100px): Custom Requested Order & Side-by-Side Pairs */
         @media (max-width: 1099px) {
             .dashboard-grid {
                 display: grid;
@@ -380,7 +375,6 @@
             body {
                 padding: 1rem 0.5rem 3rem 0.5rem;
             }
-            /* Stack smaller info boxes if screen is ultra-narrow */
             .dashboard-grid {
                 grid-template-columns: 1fr;
                 grid-template-areas:
@@ -865,7 +859,6 @@
             text-overflow: ellipsis;
         }
 
-        /* Modal Overlay */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -932,7 +925,6 @@
 
     <div class="container">
         
-        <!-- TOP HERO WINDOW -->
         <div class="panel hero-banner-panel">
             <div class="panel-titlebar">
                 <h2 class="panel-title">Profile.Flaikky</h2>
@@ -980,10 +972,8 @@
             </div>
         </div>
 
-        <!-- MAIN DASHBOARD -->
         <div class="dashboard-grid">
             
-            <!-- ABOUT.TXT -->
             <div class="panel panel-about-txt">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">about.txt</h2>
@@ -1018,7 +1008,6 @@
                 </div>
             </div>
 
-            <!-- ABOUT.INFO -->
             <div class="panel panel-about-info">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">About.info</h2>
@@ -1051,7 +1040,6 @@
                 </div>
             </div>
 
-            <!-- REFERENCE SHEET SECTION -->
             <div class="panel panel-ref" id="ref-sheet">
                 <div class="panel-titlebar">
                     <h2 class="panel-title" id="ref-window-title">character_ref_sheet.png</h2>
@@ -1092,7 +1080,6 @@
                 </div>
             </div>
 
-            <!-- FANART SHOWCASE SECTION -->
             <div class="panel panel-fanart" id="fanart">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">FriendArt / Fanart / Artfight</h2>
@@ -1115,6 +1102,20 @@
                                     <img src="Images/OpenSlot.png" alt="Placeholder">
                                 </div>
                                 <div class="fanart-credit">Your art</div>
+                            </div>
+
+                            <div class="fanart-card" onclick="openArtModal(this.querySelector('img').src, 'Fanart from DrawBerry!', 'DrawBerry made this silly drawing of my cat! Thank you!!')">
+                                <div class="fanart-thumb">
+                                    <img src="Images/Art/DrawBerry_CornFlaikky.png" alt="DrawBerry">
+                                </div>
+                                <div class="fanart-credit">by @DrawBerry</div>
+                            </div>
+
+                            <div class="fanart-card" onclick="openArtModal(this.querySelector('img').src, 'Fanart from Mike TDMN!', 'Thank you Mike for this awsome silly drawing! He so happy!!')">
+                                <div class="fanart-thumb">
+                                    <img src="Images/Art/Mike_TDMN_Flaik.png" alt="Mike TDMN">
+                                </div>
+                                <div class="fanart-credit">by @Mike TDMN</div>
                             </div>
                             
                             <div class="fanart-card" onclick="openArtModal(this.querySelector('img').src, 'Artfight from Moonrss!', 'Moonrss did an revenge of my cat on artfight! Really love the style! thanks a lot!!')">
@@ -1220,7 +1221,6 @@
                 </div>
             </div>
 
-            <!-- SOCIAL LINKS -->
             <div class="panel panel-socials">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">social_links.net</h2>
@@ -1245,7 +1245,6 @@
                 </div>
             </div>
 
-            <!-- CONTACT INFO -->
             <div class="panel panel-contact">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">contact.info</h2>
@@ -1266,7 +1265,6 @@
                 </div>
             </div>
 
-            <!-- FAV GAMES & SHOWS -->
             <div class="panel panel-media">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">Fav Games and shows</h2>
@@ -1343,7 +1341,6 @@
                 </div>
             </div>
 
-            <!-- INTERESTS -->
             <div class="panel panel-interests">
                 <div class="panel-titlebar">
                     <h2 class="panel-title">interests.exe</h2>
@@ -1369,7 +1366,6 @@
 
     </div>
 
-    <!-- --- OS WINDOW MODAL FOR IMAGES --- -->
     <div id="image-modal-overlay" class="modal-overlay" onclick="closeImageModal(event)">
         <div class="modal-window" onclick="event.stopPropagation()">
             <div class="panel-titlebar">
@@ -1498,7 +1494,6 @@
             img.src = imgSrc;
             titleEl.textContent = modalTitle;
             
-            // Replace references to "artfight" with a green clickable link
             let formattedComment = commentText.replace(/artfight/gi, '<a href="https://artfight.net/~Flaikky" target="_blank" style="color: #10B981; font-weight: bold; text-decoration: underline;">artfight</a>');
             speechText.innerHTML = formattedComment;
 
@@ -1602,8 +1597,6 @@
                 triangles.push(new Triangle());
             }
         }
-
-        const fallbackModel = "gemini-2.5-flash-image-preview";
 
         function animate() {
             ctx.clearRect(0, 0, width, height);
